@@ -393,4 +393,89 @@ const pad=b.width*.008;const k=Math.min((b.height+pad)/(Math.max(m,b.bottom)-Mat
 I.style.zoom=s;I.style.inset='calc(5.2cqw/'+s+') calc(6cqw/'+s+') calc(5cqw/'+s+')'}})}
 let tm;const go=()=>{clearTimeout(tm);tm=setTimeout(fit,60)};fit();addEventListener('resize',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);setTimeout(fit,1500)}
 </script>
+
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#0d0e11;color:#f4f4f6;font-family:Onest,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#gate.off{display:none}
+#gate .gb{width:100%;max-width:440px}
+#gate .gk{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d6ff3f;margin-bottom:12px}
+#gate h1{font:800 34px/1.05 Onest,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+#gate h1 em{font-style:normal;color:#d6ff3f}
+#gate p{margin:0 0 22px;color:#c4c6cf;font-size:16px;line-height:1.45}
+#gate form{display:grid;gap:12px}
+#gate .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#gate label{display:grid;gap:6px;font-size:13px;color:#9b9eab}
+#gate input{font:500 16px Onest,sans-serif;color:#f4f4f6;background:#171920;border:1px solid #2a2d37;border-radius:12px;padding:14px 14px;outline:none;width:100%}
+#gate input:focus{border-color:#d6ff3f}
+#gate button{all:unset;cursor:pointer;text-align:center;background:#d6ff3f;color:#111;font:800 17px Onest,sans-serif;border-radius:999px;padding:16px;margin-top:6px}
+#gate button:disabled{opacity:.6;cursor:default}
+#gate .er{color:#ff6b4f;font-size:13px;min-height:16px}
+#gate small{display:block;color:#6f7280;font-size:12px;line-height:1.4;margin-top:4px}
+@media(max-width:420px){#gate .row{grid-template-columns:1fr}#gate h1{font-size:28px}}
+</style>
+<div id="gate" class="off" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gb">
+<div class="gk">Эфир для учениц · New SMM</div>
+<h1 id="gt">Монтаж <em>с ИИ</em></h1>
+<p>Оставьте контакты, чтобы открыть презентацию эфира.</p>
+<form id="gf" novalidate>
+<div class="row"><label>Имя<input name="first_name" autocomplete="given-name" required></label><label>Фамилия<input name="last_name" autocomplete="family-name" required></label></div>
+<label>Почта<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 619 000 0000"></label>
+<div class="er" id="ge" aria-live="polite"></div>
+<button type="submit" id="gs">Открыть презентацию</button>
+</form></div></div>
+<script>(function(){
+var g=document.getElementById('gate'),f=document.getElementById('gf'),er=document.getElementById('ge');
+var ok=false;try{ok=localStorage.getItem('efir_ai_ok')==='1'}catch(e){}
+if(ok)return;
+g.classList.remove('off');
+var open=function(){return !g.classList.contains('off')};
+['keydown','keyup','touchstart','touchend','click','wheel'].forEach(function(t){window.addEventListener(t,function(e){if(open()&&g.contains(e.target)){e.stopPropagation()}else if(open()&&t!=='click'){e.stopPropagation()}},true)});
+function val(n){return (f.elements[n].value||'').trim()}
+function contact(){var c={name:(val('first_name')+' '+val('last_name')).trim(),email:val('email'),phone:val('phone')};return c}
+['email','phone'].forEach(function(n){f.elements[n].addEventListener('blur',function(){var c=contact();if((c.email||c.phone)&&window.PGL)PGL.contact(c)})});
+if(window.PGL)PGL.step('gate','Форма доступа');
+f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
+var c=contact();
+if(!val('first_name')||!val('last_name')){er.textContent='Впишите имя и фамилию';return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)){er.textContent='Проверьте почту';return}
+if(c.phone&&c.phone.replace(/\D/g,'').length<7){er.textContent='Проверьте телефон';return}
+if(window.PGL)PGL.submit({name:c.name,email:c.email,phone:c.phone,answers:{first_name:val('first_name'),last_name:val('last_name')}});
+try{localStorage.setItem('efir_ai_ok','1')}catch(e){}
+g.classList.add('off');
+});
+setTimeout(function(){try{f.elements.first_name.focus()}catch(e){}},50);
+})();</script>
+<script>window.PGL_SITE='ws_ac30e305a061bc07';</script>
+<script>(function(){
+  var KEY=window.PGL_SITE; if(!KEY||window.PGL&&window.PGL._v) return;
+  var URL_='https://ifrufkgqwrkexuzffzaw.supabase.co/functions/v1/track';
+  function uid(){ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c=='x'?r:(r&3|8)).toString(16);}); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} }
+  function ss(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} }
+  var vid=ls('pgl_vid')||uid(); ls('pgl_vid',vid);
+  var sk='pgl_sid_'+KEY, sid=ss(sk)||uid(); ss(sk,sid);
+  var q=new URLSearchParams(location.search), utm={};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid'].forEach(function(k){ var v=q.get(k); if(v) utm[k]=v.slice(0,200); });
+  var saved=ss('pgl_utm'); if(Object.keys(utm).length) ss('pgl_utm',JSON.stringify(utm)); else if(saved){ try{ utm=JSON.parse(saved); }catch(e){} }
+  var dev=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':(/iPad|Tablet/i.test(navigator.userAgent)?'tablet':'desktop');
+  var t0=Date.now(), queue=[], first=true, timer=null;
+  function base(){ var b={k:KEY,s:sid,v:vid,e:queue.splice(0,60)}; if(first){ b.url=location.href.slice(0,500); b.ref=document.referrer.slice(0,500); b.utm=utm; b.dev=dev; b.lang=(navigator.language||'').slice(0,10); first=false; } return b; }
+  function flush(beacon){ if(!queue.length&&!first) return; var body=JSON.stringify(base());
+    if(beacon&&navigator.sendBeacon){ try{ if(navigator.sendBeacon(URL_,new Blob([body],{type:'text/plain'}))) return; }catch(e){} }
+    try{ fetch(URL_,{method:'POST',body:body,headers:{'Content-Type':'text/plain'},keepalive:true}).catch(function(){}); }catch(e){} }
+  function push(t,step,d,now){ queue.push({t:t,step:step||null,d:d||null,ts:Date.now()}); clearTimeout(timer); if(now) flush(false); else timer=setTimeout(function(){flush(false);},1500); }
+  var PGL={_v:1,
+    step:function(k,label){ push('step',String(k),label?{label:String(label)}:null); },
+    answer:function(k,v,label){ push('answer',String(k),{v:v,label:label?String(label):undefined}); },
+    contact:function(c){ push('contact',null,{contact:c||{}}); },
+    submit:function(o){ o=o||{}; push('submit',o.step||'submit',{contact:{name:o.name,email:o.email,phone:o.phone},answers:o.answers||null},true); },
+    event:function(name,d){ push('event',String(name),d||null); }
+  };
+  window.PGL=PGL;
+  push('view',null,{title:document.title.slice(0,200),path:location.pathname},true);
+  function leave(){ push('leave',null,{sec:Math.round((Date.now()-t0)/1000)}); flush(true); }
+  addEventListener('pagehide',leave); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') leave(); });
+})();
+</script>
 </body></html>
