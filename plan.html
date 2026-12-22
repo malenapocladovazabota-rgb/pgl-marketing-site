@@ -484,6 +484,7 @@ a{color:inherit;text-decoration:none}
 .f-fld input:focus{border-color:var(--ember)}.f-fld input::placeholder{color:#7C7068}
 .f-go{margin-top:14px;width:100%;font:inherit;font-size:17px;font-weight:700;padding:16px;border-radius:14px;border:0;background:var(--ember);color:#181316;cursor:pointer}
 .f-go:disabled{opacity:.6;cursor:default}
+.f-sms{display:grid;gap:12px;margin:14px 2px 4px}.f-sms label{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.45;color:#C9BFB4;cursor:pointer;text-align:left}.f-sms input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--ember)}.f-sms p{margin:0;font-size:13px;color:#C9BFB4}.f-sms a{color:inherit;text-decoration:underline}
 .f-err{color:#E8A0A0;font-size:14px;margin-top:10px}
 .f-ok{padding:6px 0}.f-ok h3{font-family:var(--disp);font-size:clamp(22px,3vw,28px);margin:0 0 8px;color:#F4EFE8}
 .f-ok p{color:#B9AEA2;line-height:1.55;margin:0}.f-ok .when{font-family:var(--disp);font-size:20px;color:var(--ember);font-weight:700;margin:14px 0}
@@ -691,7 +692,7 @@ a{color:inherit;text-decoration:none}
       <a href="/privacy-en">Privacy</a>
       <a href="/terms-en">Terms</a>
     </div>
-    <p class="foot-legal">© 2026 Personal Growth Lab LLC · San Diego, California</p>
+    <p class="foot-legal">© 2026 Personal Growth Lab LLC · 3585 Aero Ct, San Diego, CA 92123</p>
   </div>
 </footer>
 
@@ -750,6 +751,19 @@ var UTM={}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','
 var step=0, ans={}, BOOK=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function prog(){document.getElementById('prog').style.width=Math.round((step/8)*100)+'%';}
+/* SMS consent: two separate optional boxes, never pre-checked. Saved with time and page. */
+var SMS_T=["I agree to receive appointment confirmations, reminders and replies to my questions by text message from Personal Growth Lab LLC. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.", "I agree to receive marketing text messages, including offers, news and event invitations, from Personal Growth Lab LLC. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase."], SMS={service:false,marketing:false};
+function smsBox(form){
+  var b=el('div','f-sms');
+  ['service','marketing'].forEach(function(k,i){
+    var l=el('label'), c=el('input'); c.type='checkbox'; c.name='sms_'+k; c.checked=SMS[k];
+    c.addEventListener('change',function(){SMS[k]=c.checked;});
+    l.appendChild(c); l.appendChild(el('span',null,SMS_T[i])); b.appendChild(l);
+  });
+  var p=el('p'); [['Privacy Policy','https://pgl.marketing/privacy-en'],['Terms','https://pgl.marketing/terms-en']].forEach(function(x,i){ if(i)p.appendChild(document.createTextNode(' · ')); var a=el('a',null,x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener'; p.appendChild(a); });
+  b.appendChild(p); form.appendChild(b);
+}
+function smsData(p){ var on=!!p; return {sms_service:on&&SMS.service, sms_marketing:on&&SMS.marketing, sms_at:new Date().toISOString(), sms_page:location.origin+location.pathname}; }
 function push(status,extra){
   var p={session_id:SID,contact_id:CID,email:EMAIL,phone:PHONE,name:NAME,status:status,step:Object.keys(ans).length,answers:ans,utm:UTM,language:LANG,ua:navigator.userAgent};
   if(extra) Object.keys(extra).forEach(function(k){p[k]=extra[k];});
@@ -839,14 +853,14 @@ function renderCal(days){
   cal.appendChild(el('div','f-lbl',T.c_day)); cal.appendChild(mwrap); drawMonth();
   cal.appendChild(tlbl); cal.appendChild(tl); drawTimes();
   cal.appendChild(el('div','f-tz',T.c_tz+' · '+TZ.replace(/_/g,' ')+' · '+T.c_dur));
-  form.appendChild(el('div','f-lbl',T.k_h2));function fld2(ph,type,val,ac){var w=el('div','f-fld');var i=el('input');i.type=type;i.placeholder=ph;i.value=val||'';if(ac)i.setAttribute('autocomplete',ac);w.appendChild(i);form.appendChild(w);return i;}var iN=fld2(T.c_name,'text',NAME,'name'), iE=fld2(T.c_email,'email',EMAIL,'email'), iP=fld2(T.c_phone,'tel',PHONE,'tel'), iL=fld2(T.c_links,'text',ans['Links']||'');
+  form.appendChild(el('div','f-lbl',T.k_h2));function fld2(ph,type,val,ac){var w=el('div','f-fld');var i=el('input');i.type=type;i.placeholder=ph;i.value=val||'';if(ac)i.setAttribute('autocomplete',ac);w.appendChild(i);form.appendChild(w);return i;}var iN=fld2(T.c_name,'text',NAME,'name'), iE=fld2(T.c_email,'email',EMAIL,'email'), iP=fld2(T.c_phone,'tel',PHONE,'tel'), iS=smsBox(form), iL=fld2(T.c_links,'text',ans['Links']||'');
   var go=el('button','f-go',T.c_btn); go.type='button'; var err=el('div','f-err',''); form.appendChild(go); form.appendChild(err); cal.appendChild(form);
   go.addEventListener('click',function(){
     err.textContent=''; if(!sel) return;
     var n=iN.value.trim(), e=iE.value.trim(), p=iP.value.trim(), lk0=iL.value.trim();
     if(!n||!e||!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){err.textContent=T.k_err;return;}
     NAME=n; EMAIL=e; PHONE=p; if(lk0) ans['Links']=lk0;
-    push('complete',{name:n,email:e,phone:p});
+    push('complete',Object.assign({name:n,email:e,phone:p},smsData(p)));
     try{ if(window.fbq) fbq('track','Lead'); }catch(x){}
     go.disabled=true; go.textContent=T.c_busy;
     var lk=ans['Links']||'';
@@ -870,19 +884,19 @@ function loadCal(){
 function renderContacts(){
   push('partial');
   stage.textContent='';
-  stage.appendChild(el('div','f-step',T.step.replace('%s','8')));
+  stage.appendChild(el('div','f-step',"Last step"));
   stage.appendChild(el('div','f-q',T.k_h));
   stage.appendChild(el('p','f-lead2',T.k_p));
   var form=el('div');
   function fld(ph,type,val){var w=el('div','f-fld');var i=el('input');i.type=type;i.placeholder=ph;i.value=val||'';w.appendChild(i);form.appendChild(w);return i;}
-  var iN=fld(T.c_name,'text',NAME), iE=fld(T.c_email,'email',EMAIL), iP=fld(T.c_phone,'tel',PHONE), iL=fld(T.c_links,'text',ans['Links']||'');
+  var iN=fld(T.c_name,'text',NAME), iE=fld(T.c_email,'email',EMAIL), iP=fld(T.c_phone,'tel',PHONE), iS=smsBox(form), iL=fld(T.c_links,'text',ans['Links']||'');
   var go=el('button','f-go',T.k_btn); go.type='button'; var err=el('div','f-err',''); form.appendChild(go); form.appendChild(err); stage.appendChild(form);
   var bk=el('button','f-back','← '+T.back);bk.type='button';bk.addEventListener('click',function(){step--;render();});stage.appendChild(bk);
   go.addEventListener('click',function(){
     err.textContent=''; var n=iN.value.trim(), e=iE.value.trim(), p=iP.value.trim(), lk=iL.value.trim();
     if(!n||!e||!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){err.textContent=T.k_err;return;}
     NAME=n; EMAIL=e; PHONE=p; if(lk) ans['Links']=lk;
-    push('complete',{name:n,email:e,phone:p});
+    push('complete',Object.assign({name:n,email:e,phone:p},smsData(p)));
     try{ if(window.fbq) fbq('track','Lead'); }catch(x){}
     step++; render();
   });
@@ -1032,7 +1046,7 @@ render();
     var p0=window.push; window.push=function(status,extra){
       try{
         for(var i=0;i<7;i++){ var k=KEYS[i]; if(ans[k]!=null&&sentA[k]!==ans[k]){ sentA[k]=ans[k]; P.answer(QK[i],ans[k],T.q[i]); } }
-        if(status==='complete'&&extra){ var a={}; KEYS.forEach(function(k,i){ if(ans[k]!=null) a[QK[i]]=ans[k]; }); if(ans.Links) a.links=ans.Links;
+        if(status==='complete'&&extra){ var a={}; KEYS.forEach(function(k,i){ if(ans[k]!=null) a[QK[i]]=ans[k]; }); if(ans.Links) a.links=ans.Links; a.sms_service=extra.sms_service?'yes':'no'; a.sms_marketing=extra.sms_marketing?'yes':'no'; a.sms_consent_at=extra.sms_at; a.sms_consent_page=extra.sms_page;
           P.submit({name:extra.name,email:extra.email,phone:extra.phone,step:'contact',answers:a}); }
         if(status==='booked'){ P.step('booked','Записался'); }
       }catch(e){}
