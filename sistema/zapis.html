@@ -73,5 +73,5 @@ function done(d,zoom){const g=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,''),url
 document.querySelectorAll('[data-home]').forEach(a=>{const q=B.Q;q.delete('t');a.href=(B.LIVE?'./':'index.html')+(q.toString()?'?'+q:'')});
 const want=B.Q.get('t')||B.store.get('t');B.store.set('t','');
 const calendar=()=>{PGL.step('calendar','Открыл календарь');go.innerHTML='<p>Смотрю свободное время…</p>';B.load().then(L=>{if(!L.length)throw 0;slots=L;index();B.track('open');const d=want&&slots.find(s=>+s===+new Date(want));if(d){sel=B.key(d);ym=sel.slice(0,7);form(d)}else cal(want?'Это время уже заняли. Выберите другое.':'')}).catch(()=>{go.innerHTML='<div class="ok"><h2>Календарь не открылся</h2><p>Выберите время на запасной странице, запись попадёт туда же.</p><a class="b1" href="https://book.pgl.marketing/lev">Открыть календарь</a></div>'})};
-if(B.FORM)calendar();else{B.load().catch(()=>{});PGL.event('quiz_open',{});const p=PR[B.Q.get('p')];if(p){A.problem=p;PGL.answer('problem',p,QS[0].t);quiz(1)}else quiz(0)}}
+if(B.FORM)calendar();else{B.load().catch(()=>{});PGL.event('quiz_open',{});const id=B.Q.get('p'),p=B.store.get('p')===id&&PR[id];if(p){A.problem=p;PGL.answer('problem',p,QS[0].t);quiz(1)}else quiz(0)}}
 </script></body></html>
