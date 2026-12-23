@@ -2,7 +2,10 @@
    На pgl.marketing окна живые и запись настоящая. В предпросмотре показан пример, ничего не отправляется. */
 window.PGL=window.PGL||{step(){},answer(){},contact(){},submit(){},event(){}};
 const BOOK=(()=>{
-const SLUG='razbor-beauty',API='https://ifrufkgqwrkexuzffzaw.supabase.co/functions/v1/book',DUR=30,LIVE=/(^|\.)pgl\.marketing$/.test(location.hostname),Q=new URLSearchParams(location.search);
+const Q=new URLSearchParams(location.search);
+// Ведущий: Лев или Малена, случайно поровну. Гостю имя ведущего не показываем, оно видно только нам в записи. Выбор запоминаем в браузере, ?w=l или ?w=m задаёт его вручную
+const W=(()=>{let w=Q.get('w');try{w=/^[lm]$/.test(w)?w:localStorage.getItem('pgl_host');if(!/^[lm]$/.test(w))w=Math.random()<.5?'l':'m';localStorage.setItem('pgl_host',w)}catch{w=/^[lm]$/.test(w)?w:Math.random()<.5?'l':'m'}return w})();
+const SLUG=W==='m'?'razbor-beauty-m':'razbor-beauty',API='https://ifrufkgqwrkexuzffzaw.supabase.co/functions/v1/book',DUR=30,LIVE=/(^|\.)pgl\.marketing$/.test(location.hostname);
 const store={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
 const FORM=document.documentElement.dataset.mode==='form'||Q.get('from')==='form';
 let sid=store.get('sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('sid',sid)}
@@ -20,7 +23,7 @@ const sample=()=>{const L=[],now=Date.now();for(let k=0;k<21;k++){const day=new 
 const LA='America/Los_Angeles',notToday=L=>L.filter(d=>key(d)>key(new Date)&&key(d,LA)>key(new Date,LA));
 let P;const load=again=>P=again||!P?(LIVE?fetch(API+'?u='+SLUG+'&dur='+DUR,{signal:AbortSignal.timeout?AbortSignal.timeout(9000):undefined}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;return j.days.flatMap(d=>d.slots).map(s=>new Date(s))}):Promise.resolve(sample())).then(notToday):P;
 const track=step=>LIVE&&fetch(API,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({action:'track',sid,slug:SLUG,step,answers:utm})}).catch(()=>{});
-const send=(d,a)=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:SLUG,dur:DUR,start:d.toISOString(),answers:{...a,...utm,problem:Q.get('p')||'',source:FORM?'instant form':'landing'},sid,tz:zone})}).then(async r=>({status:r.status,...await r.json()}));
+const send=(d,a)=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:SLUG,dur:DUR,start:d.toISOString(),answers:{...a,...utm,host:W==='m'?'Малена':'Лев',problem:Q.get('p')||'',source:FORM?'instant form':'landing'},sid,tz:zone})}).then(async r=>({status:r.status,...await r.json()}));
 // Адрес страницы записи: сохраняет метки и, если нажали на конкретное окно, само время
 const link=(d,p)=>{const q=new URLSearchParams(Q);if(p)q.set('p',p);q.delete('t');if(d)q.set('t',d.toISOString());const s=q.toString();return(LIVE?'zapis':'zapis.html')+(s?'?'+s:'')};
 return{LIVE,DUR,FORM,Q,store,load,track,send,link,fmt,key,hm,long,near,get zone(){return zone},set zone(z){zone=z}}})();
