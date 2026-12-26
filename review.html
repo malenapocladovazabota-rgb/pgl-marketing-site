@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Script review · PGL Marketing</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F4EFE8;--card:#FFFDFA;--ink:#181316;--soft:#5F544C;--line:#D9CEC0;--ember:#C9A84C;--ok:#1F6B47;--no:#A33A22;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 'Hanken Grotesk',system-ui,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.in{max-width:760px;margin:auto;padding:0 18px}
+header{padding:26px 0 20px}
+.brand{font:800 16px var(--disp)}
+h1{font:800 clamp(32px,8vw,50px)/1.02 var(--disp);letter-spacing:-.025em;margin:26px 0 12px;text-wrap:balance}
+header p{color:var(--soft);max-width:36em}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:15px 0;white-space:nowrap}
+nav a b{color:var(--ink);font-variant-numeric:tabular-nums}
+section{padding:44px 0 6px}
+h2{font:800 28px/1.1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.note{color:var(--soft);margin-top:8px}
+.all{margin-top:14px}
+h3{font:700 19px var(--disp);margin:30px 0 4px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.item[data-d=ok]{border-color:var(--ok)}.item[data-d=no]{border-color:var(--no)}
+.lab{font-weight:600;font-size:14px;color:var(--soft)}
+.txt{white-space:pre-line;font-size:18px;margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 15px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+.ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.no[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.cm{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+textarea{display:block;width:100%;margin-top:12px;font:17px/1.45 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid #2C62C9;outline-offset:2px}
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:#F6F1EA;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.bar small{font-size:14px;color:#D5C9BB}.bar small.bad{color:#FFB4A1;font-weight:600}
+.send{background:var(--ember);border-color:var(--ember);color:var(--ink);flex:none;min-height:48px}
+.send:disabled{opacity:.6}
+.msg{padding:70px 0}
+</style>
+</head>
+<body>
+<div id="app"><div class="in msg"><p>Loading…</p></div></div>
+<noscript><div class="in msg">Please turn on JavaScript to review the scripts.</div></noscript>
+<script>
+/* The texts live in the PGL database, not in this file. The link carries the key after #. */
+{
+const API='https://ifrufkgqwrkexuzffzaw.supabase.co/rest/v1/rpc/',KEY='sb_publishable_Zb5gBbcA7nvz9qz2nu5tLQ_yOTKfnZB';
+const T=decodeURIComponent(location.hash.slice(1)),app=document.getElementById('app');
+/* in-page links must not replace the key in the address */
+const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:T,...b})});if(!r.ok)throw Error(r.status);return r.json()};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const say=t=>app.replaceChildren(el('div',{className:'in msg'},el('h1',{textContent:t[0]}),el('p',{textContent:t[1]})));
+let M={},items=[],secs=[],ui={},dirty=new Set(),running=false,sent=false;
+const mark=id=>M[id]??={d:null,c:''};
+const done=i=>i.ask?!!mark(i.id).c.trim():!!mark(i.id).d||!!mark(i.id).c.trim();
+
+function status(t,bad){ui.st.textContent=t;ui.st.className=bad?'bad':''}
+function count(){
+ ui.n.textContent=items.filter(done).length+' of '+items.length+' reviewed';
+ secs.forEach(s=>{s.b.textContent=s.items.filter(done).length+'/'+s.items.length});
+}
+async function flush(){
+ if(running)return;running=true;
+ try{while(dirty.size){const id=[...dirty][0];dirty.delete(id);status('Saving…');
+   try{const r=await rpc('srp_save',{p_item:id,p_decision:mark(id).d,p_comment:mark(id).c});if(!r.ok)throw 0}catch(e){dirty.add(id);throw e}}
+  status('Saved');return true}
+ catch(e){status('Not saved. Check your connection.',true);return false}
+ finally{running=false}
+}
+const put=id=>{dirty.add(id);sent=false;ui.send.textContent='Send to Lev';count();return flush()};
+addEventListener('online',flush);
+addEventListener('beforeunload',e=>{if(dirty.size)e.preventDefault()});
+
+function card(i){
+ const m=mark(i.id),c=el('article',{className:'item'}),paint=()=>{c.dataset.d=m.d||'';if(ok){ok.setAttribute('aria-pressed',m.d==='ok');no.setAttribute('aria-pressed',m.d==='no')}};
+ let ok,no,tm;
+ const ta=el('textarea',{value:m.c,maxLength:3000,placeholder:i.ask?'Your answer':'What should we change?'});
+ ta.setAttribute('aria-label',(i.ask?'Answer: ':'Comment on ')+i.label);
+ ta.oninput=()=>{m.c=ta.value;clearTimeout(tm);tm=setTimeout(()=>put(i.id),700)};
+ ta.onblur=()=>{if(tm){clearTimeout(tm);tm=0;put(i.id)}};
+ c.append(el('p',{className:'lab',textContent:i.label}),el('p',{className:'txt',textContent:i.text}));
+ if(!i.ask){
+  const set=v=>{m.d=m.d===v?null:v;if(m.d==='no')ta.hidden=false;paint();put(i.id)};
+  ok=el('button',{type:'button',className:'ok',textContent:'Approve',onclick:()=>set('ok')});
+  no=el('button',{type:'button',className:'no',textContent:'Reject',onclick:()=>set('no')});
+  ta.hidden=!m.c;
+  c.append(el('div',{className:'acts'},ok,no,el('button',{type:'button',className:'cm',textContent:'Comment',onclick:()=>{ta.hidden=false;ta.focus()}})));
+  i.approve=()=>{if(!i.promise&&!m.d&&!m.c.trim()){m.d='ok';paint();dirty.add(i.id)}};
+ }
+ c.append(ta);paint();return c;
+}
+function render(r){
+ document.title=r.title+' · PGL Marketing';M=r.marks;
+ const nav=el('div',{className:'in'}),main=el('main',{className:'in'});
+ r.doc.sections.forEach((s,k)=>{
+  items.push(...s.items);const b=el('b'),h=el('h2',{textContent:s.title,tabIndex:-1}),box=el('section',{id:'s'+k},h);secs.push({items:s.items,b});
+  nav.append(el('a',{href:'#s'+k,onclick:e=>{e.preventDefault();box.scrollIntoView();h.focus({preventScroll:true})}},s.nav+' ',b));
+  if(s.note)box.append(el('p',{className:'note',textContent:s.note}));
+  if(!s.items[0].ask)box.append(el('button',{type:'button',className:'all',textContent:'Approve all texts without a mark',onclick:()=>{s.items.forEach(i=>i.approve());sent=false;ui.send.textContent='Send to Lev';count();flush()}}));
+  let g='';s.items.forEach(i=>{if(i.group&&i.group!==g)box.append(el('h3',{textContent:g=i.group}));box.append(card(i))});
+  main.append(box);
+ });
+ ui.n=el('strong');ui.st=el('small',{textContent:'Every tap saves by itself'});ui.st.setAttribute('role','status');
+ ui.send=el('button',{type:'button',className:'send',textContent:'Send to Lev',onclick:async()=>{
+  if(sent)return;ui.send.disabled=true;
+  try{if(document.activeElement)document.activeElement.blur();while(running)await new Promise(r=>setTimeout(r,100));
+   if(await flush()&&(await rpc('srp_done',{})).ok){sent=true;ui.send.textContent='Sent';status('Lev got your answers. You can still change them.')}else status('Not sent. Try again.',true)}
+  catch(e){status('Not sent. Try again.',true)}ui.send.disabled=false}});
+ app.replaceChildren(el('header',{},el('div',{className:'in'},el('p',{className:'brand',textContent:'PGL Marketing',style:'color:inherit'}),el('h1',{textContent:r.title}),el('p',{textContent:r.doc.intro}))),el('nav',{ariaLabel:'Sections'},nav),main,el('div',{className:'bar'},el('div',{className:'in'},el('div',{},ui.n,ui.st),ui.send)));
+ count();
+}
+(async()=>{
+ if(!T)return say(['This link is incomplete','Ask Lev to send you the full link.']);
+ try{const r=await rpc('srp_get',{});r?render(r):say(['This link doesn’t work','It may be old. Ask Lev for a new one.'])}
+ catch(e){say(['The page didn’t load','Check your connection and refresh the page.'])}
+})();
+}
+</script>
+</body>
+</html>
