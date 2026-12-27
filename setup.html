@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Подготовка к запуску рекламы · PGL Marketing</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F4EFE8;--card:#FFFDFA;--ink:#181316;--soft:#5F544C;--line:#D9CEC0;--ember:#C9A84C;--ok:#1F6B47;--no:#A33A22}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 'Golos Text',system-ui,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.in{max-width:760px;margin:auto;padding:0 18px}
+header{padding:26px 0 22px}
+.brand{font-weight:800;font-size:16px}
+h1{font-weight:800;font-size:clamp(31px,8vw,48px);line-height:1.06;letter-spacing:-.02em;margin:24px 0 12px;text-wrap:balance}
+header p+p,header .lead{color:var(--soft);max-width:38em}
+header .warn{margin-top:14px;color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:14px 0;white-space:nowrap}
+nav a b{color:var(--ink);font-variant-numeric:tabular-nums}nav a.full b{color:var(--ok)}
+section{padding:42px 0 4px}
+h2{font-weight:800;font-size:27px;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.note{color:var(--soft);margin-top:8px}
+.item{border-top:1px solid var(--line);padding:18px 0;margin-top:16px}
+.item+.item{margin-top:0}
+.head{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;cursor:pointer}
+.head input{appearance:none;-webkit-appearance:none;width:34px;height:34px;margin:0;border:2.5px solid var(--ink);border-radius:9px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.head input:checked{background:var(--ok);border-color:var(--ok)}
+.head input:checked::after{content:"";width:9px;height:17px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:translateY(-2px) rotate(45deg)}
+.lab{font-weight:700;font-size:19px;line-height:1.3;padding-top:4px}
+.body{padding-left:48px;margin-top:6px}
+.item[data-d=ok] .body{display:none}.item[data-d=ok] .lab{color:var(--ok)}.item[data-d=no] .lab{color:var(--no)}
+.body>*+*{margin-top:10px}
+ol{padding-left:1.35em}ol li{padding:3px 0 3px 3px}ol li::marker{font-weight:700}
+.hint{color:var(--soft);font-size:16px}
+.copy{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,.go{font:600 15px 'Golos Text',system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 15px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.go:hover{border-color:var(--ink)}
+.go{background:var(--ink);border-color:var(--ink);color:#F6F1EA}
+.no[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.bid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:18px 18px;background:var(--ember);border:0;border-radius:14px;text-align:left}
+.bid b{font-size:clamp(23px,6.6vw,32px);line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.bid span{font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+label.q{display:block;font-weight:600;margin-bottom:8px}
+textarea{display:block;width:100%;font:17px/1.45 'Golos Text',system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #9A8D80;border-radius:10px;padding:11px 12px;min-height:84px;resize:vertical}
+textarea.s{min-height:50px}textarea::placeholder{color:#6F645B;opacity:1}
+:focus-visible{outline:3px solid #2C62C9;outline-offset:2px}
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:#F6F1EA;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.bar small{display:block;font-size:14px;line-height:1.35;color:#D5C9BB}.bar small.bad{color:#FFB4A1;font-weight:600}
+.send{background:var(--ember);border-color:var(--ember);color:var(--ink);flex:none;min-height:48px}.send:disabled{opacity:.6}
+.msg{padding:70px 0}
+@media(max-width:520px){.body{padding-left:0;margin-top:12px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="in msg"><p>Загружаю…</p></div></div>
+<noscript><div class="in msg">Включи JavaScript, чтобы открыть список.</div></noscript>
+<script>
+/* The texts live in the PGL database, not in this file. The link carries the key after #. */
+{
+const API='https://ifrufkgqwrkexuzffzaw.supabase.co/rest/v1/rpc/',KEY='sb_publishable_Zb5gBbcA7nvz9qz2nu5tLQ_yOTKfnZB';
+const T=decodeURIComponent(location.hash.slice(1)),app=document.getElementById('app');
+const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:T,...b})});if(!r.ok)throw Error(r.status);return r.json()};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const p=(c,t)=>el('p',{className:c,textContent:t});
+const say=(a,b)=>app.replaceChildren(el('div',{className:'in msg'},el('h1',{textContent:a}),p('',b)));
+let M={},items=[],secs=[],ui={},dirty=new Set(),running=false,sent=false;
+const mark=id=>M[id]??={d:null,c:''};
+const done=i=>i.ask?!!mark(i.id).c.trim():mark(i.id).d==='ok';
+const status=(t,bad)=>{ui.st.textContent=t;ui.st.className=bad?'bad':''};
+const count=()=>{
+ ui.n.textContent='Готово '+items.filter(done).length+' из '+items.length;
+ secs.forEach(s=>{const n=s.items.filter(done).length;s.b.textContent=n+'/'+s.items.length;s.a.className=n===s.items.length?'full':''});
+};
+async function flush(){
+ if(running)return;running=true;
+ try{while(dirty.size){const id=[...dirty][0];dirty.delete(id);status('Сохраняю…');
+   try{const r=await rpc('srp_save',{p_item:id,p_decision:mark(id).d,p_comment:mark(id).c});if(!r.ok)throw 0}catch(e){dirty.add(id);throw e}}
+  status('Сохранено');return true}
+ catch(e){status('Не сохранилось. Проверь интернет.',true);return false}
+ finally{running=false}
+}
+const put=id=>{dirty.add(id);sent=false;ui.send.textContent='Отправить Льву';count();return flush()};
+addEventListener('online',flush);
+addEventListener('beforeunload',e=>{if(dirty.size)e.preventDefault()});
+const copy=async(text,b,base)=>{try{await navigator.clipboard.writeText(text);b.textContent='Скопировано'}catch(e){b.textContent='Выдели и скопируй вручную'}setTimeout(()=>b.textContent=base,2500)};
+function field(i,ph,cls){
+ const m=mark(i.id);let tm;const ta=el('textarea',{id:'t-'+i.id,value:m.c,maxLength:3000,placeholder:ph,className:cls||''});
+ ta.oninput=()=>{m.c=ta.value;clearTimeout(tm);tm=setTimeout(()=>{tm=0;put(i.id)},700)};
+ ta.onblur=()=>{if(tm){clearTimeout(tm);tm=0;put(i.id)}};
+ return ta;
+}
+function card(i){
+ const m=mark(i.id),c=el('article',{className:'item'});
+ if(i.ask){c.append(el('label',{className:'q',htmlFor:'t-'+i.id,textContent:i.label}),field(i,i.ph,'s'));return c}
+ const cb=el('input',{type:'checkbox'}),b=el('div',{className:'body'}),ta=field(i,'Что не получилось? Можно вставить текст ошибки.');
+ ta.setAttribute('aria-label','Что не получилось: '+i.label);
+ const no=el('button',{type:'button',className:'no',textContent:'Не получается'});
+ const paint=()=>{c.dataset.d=m.d||'';cb.checked=m.d==='ok';no.setAttribute('aria-pressed',m.d==='no');ta.hidden=m.d!=='no'};
+ cb.onchange=()=>{m.d=cb.checked?'ok':null;paint();put(i.id)};
+ no.onclick=()=>{m.d=m.d==='no'?null:'no';paint();if(m.d)ta.focus();put(i.id)};
+ if(i.text)b.append(p('',i.text));
+ if(i.steps)b.append(el('ol',{},...i.steps.map(s=>el('li',{textContent:s}))));
+ if(i.copy){const k=el('button',{type:'button',textContent:'Скопировать текст'});k.onclick=()=>copy(i.copy,k,'Скопировать текст');b.append(p('copy',i.copy),k)}
+ if(i.note)b.append(p('hint',i.note));
+ const row=el('div',{className:'row'});
+ if(i.link)row.append(el('a',{className:'go',href:i.link.u,target:'_blank',rel:'noopener',textContent:i.link.t}));
+ row.append(no);b.append(row,ta);
+ c.append(el('label',{className:'head'},cb,el('span',{className:'lab',textContent:i.label})),b);paint();return c;
+}
+function render(r){
+ document.title=r.title+' · PGL Marketing';M=r.marks;
+ const nav=el('div',{className:'in'}),main=el('main',{className:'in'});
+ r.doc.sections.forEach((s,k)=>{
+  items.push(...s.items);const b=el('b'),h=el('h2',{textContent:s.title,tabIndex:-1}),box=el('section',{},h);
+  const a=el('a',{href:'#s'+k,onclick:e=>{e.preventDefault();box.scrollIntoView();h.focus({preventScroll:true})}},s.nav+' ',b);
+  secs.push({items:s.items,a,b});nav.append(a);
+  if(s.note)box.append(p('note',s.note));
+  if(s.bid){const t=el('span',{textContent:'Скопировать'}),k=el('button',{type:'button',className:'bid'},el('b',{textContent:s.bid}),t);k.onclick=()=>copy(s.bid,t,'Скопировать');box.append(k)}
+  box.append(...s.items.map(card));main.append(box);
+ });
+ ui.n=el('strong');ui.st=el('small',{textContent:'Отметки сохраняются сами'});ui.st.setAttribute('role','status');
+ ui.send=el('button',{type:'button',className:'send',textContent:'Отправить Льву',onclick:async()=>{
+  if(sent)return;ui.send.disabled=true;
+  try{if(document.activeElement)document.activeElement.blur();while(running)await new Promise(r=>setTimeout(r,100));
+   if(await flush()&&(await rpc('srp_tasks_done',{})).ok){sent=true;ui.send.textContent='Отправлено';status('Лев увидит, что готово.')}else status('Не отправилось. Попробуй ещё раз.',true)}
+  catch(e){status('Не отправилось. Попробуй ещё раз.',true)}ui.send.disabled=false}});
+ app.replaceChildren(el('header',{},el('div',{className:'in'},p('brand','PGL Marketing'),el('h1',{textContent:r.title}),p('lead',r.doc.intro),p('warn',r.doc.warn))),el('nav',{ariaLabel:'Разделы'},nav),main,el('div',{className:'bar'},el('div',{className:'in'},el('div',{},ui.n,ui.st),ui.send)));
+ count();
+}
+(async()=>{
+ if(!T)return say('Ссылка неполная','Попроси Льва прислать её целиком.');
+ try{const r=await rpc('srp_get',{});r&&r.doc.kind==='tasks'?render(r):say('Ссылка не работает','Возможно, она старая. Попроси у Льва новую.')}
+ catch(e){say('Страница не загрузилась','Проверь интернет и обнови страницу.')}
+})();
+}
+</script>
+</body>
+</html>
