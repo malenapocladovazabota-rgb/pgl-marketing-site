@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Система для бьюти-бизнеса</title><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d211c"><style>@font-face{font-family:Geologica;font-weight:100 900;src:url(font/geologica-cyrillic-wght-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}@font-face{font-family:Geologica;font-weight:100 900;src:url(font/geologica-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
+:root { --gr:#0d211c; --gr2:#17322b; --cr:#f6efe2; --br:#e0b264; --wine:#8e1f38; --ink:#14110b; }
+body { font-family:'Geologica', Arial, sans-serif; }
+section { padding:128px; background:#0d211c; color:#f6efe2; display:flex; flex-direction:column; }
+.light { background:#f6efe2; color:#14110b; }
+.gold { background:#e0b264; color:#14110b; }
+h1 { font-size:148px; font-weight:750; letter-spacing:-6px; line-height:0.95; }
+h2 { font-size:92px; font-weight:750; letter-spacing:-4px; line-height:1; }
+h3 { font-size:44px; font-weight:700; letter-spacing:-1px; line-height:1.1; }
+p { font-size:34px; line-height:1.35; }
+.small { font-size:26px; line-height:1.4; opacity:0.75; }
+.brass { color:#e0b264; }
+@keyframes up { from { opacity:0; transform:translateY(46px); } to { opacity:1; transform:translateY(0px); } }
+@keyframes near { from { transform:scale(1); } to { transform:scale(1.07); } }
+@keyframes show { from { opacity:0; } to { opacity:1; } }
+@keyframes wipe { from { opacity:0; clip-path:inset(100% 0% 0% 0%); } to { opacity:1; clip-path:inset(0% 0% 0% 0%); } }
+.up { animation:up 620ms cubic-bezier(0.22,1,0.36,1) both; animation-delay:calc(var(--i) * 110ms); }
+
+/* обложка */
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.slow { animation:near 14s ease-in-out both; }
+.scrim { position:absolute; left:0; top:0; width:1920px; height:1080px; box-sizing:border-box; padding:128px; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(180deg, rgba(13,33,28,0.55) 0%, rgba(13,33,28,0.1) 35%, rgba(13,33,28,0.96) 86%); }
+.brand { font-size:32px; font-weight:650; }
+.lead { font-size:42px; line-height:1.3; }
+
+/* путь клиента */
+.path { margin-top:96px; display:grid; grid-template-columns:repeat(5, 1fr); gap:20px; flex:1; }
+.step { box-sizing:border-box; border-radius:24px; padding:36px 32px; display:flex; flex-direction:column; justify-content:space-between; background:#17322b; }
+.step h3 { font-size:42px; }
+.step p { font-size:36px; line-height:1.25; }
+.step.fragment { background:#17322b; color:#f6efe2; }
+
+/* расчёт */
+.sum { margin-top:110px; display:flex; align-items:flex-end; gap:44px; }
+.num { font-size:190px; font-weight:750; letter-spacing:-9px; line-height:0.9; }
+.op { font-size:110px; font-weight:400; line-height:1.1; }
+.cap { font-size:32px; margin-top:22px; }
+.total { margin-top:72px; background:#14110b; color:#f6efe2; border-radius:24px; padding:36px 48px; display:flex; justify-content:space-between; align-items:center; }
+.total .big { font-size:120px; font-weight:750; letter-spacing:-5px; line-height:1; color:#e0b264; }
+
+/* строки «сделали → получили» */
+.rows { margin-top:72px; display:flex; flex-direction:column; gap:20px; }
+.row { display:grid; grid-template-columns:620px 1fr; align-items:center; gap:40px; padding:32px 40px; border-radius:24px; background:#17322b; }
+.row .r { font-size:38px; }
+.light .row { background:#eadfcb; }
+
+/* три колонки */
+.three { margin-top:80px; display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; flex:1; }
+.lvl { box-sizing:border-box; border-radius:28px; padding:48px 44px; display:flex; flex-direction:column; gap:26px; background:#eadfcb; }
+.lvl.mid { background:#e0b264; }
+.lvl h3 { font-size:54px; }
+
+.two { margin-top:80px; display:grid; grid-template-columns:1fr 1fr; gap:28px; flex:1; }
+.pane { box-sizing:border-box; border-radius:28px; padding:52px 52px; display:flex; flex-direction:column; gap:34px; background:#17322b; }
+.pane.hot { background:#e0b264; color:#14110b; }
+.pane h3 { font-size:56px; }
+.pane p { font-size:38px; line-height:1.25; }
+
+/* цена */
+.price { font-size:300px; font-weight:750; letter-spacing:-14px; line-height:0.9; }
+
+.lvl{cursor:pointer;transition:transform .2s}@media(hover:hover){.lvl:hover{transform:translateY(-10px)}}*{margin:0}html,body{height:100%;overflow:hidden;background:#0d211c;overscroll-behavior:none}body{transition:background .3s}#s{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;cursor:default;user-select:none;-webkit-user-select:none}#s section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}#s img{-webkit-user-drag:none}#p{position:fixed;left:0;bottom:0;height:3px;width:100%;background:#e0b264;transform-origin:0 50%;transition:transform .3s;opacity:.8}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="s" tabindex="-1" aria-label="Презентация"></main><div id="p" aria-hidden="true"></div><p id="l" class="vh" aria-live="polite"></p>
+<template><section id="cover" lang="ru" data-transition="fade">
+<svg width="1920" height="620" viewBox="0 0 1920 620" data-alt="decorative" style="position:absolute;left:0px;top:0px"><g fill="none" stroke="#e0b264" stroke-width="16"><circle cx="120" cy="250" r="236" stroke-dasharray="1484" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1484;1484;0;0" keyTimes="0;0.02;0.48;1" dur="2.4s" begin="0s"/></circle><circle cx="540" cy="250" r="236" stroke-dasharray="1484" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1484;1484;0;0" keyTimes="0;0.14;0.60;1" dur="2.4s" begin="0s"/></circle><circle cx="960" cy="250" r="236" stroke-dasharray="1484" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1484;1484;0;0" keyTimes="0;0.26;0.72;1" dur="2.4s" begin="0s"/></circle><circle cx="1380" cy="250" r="236" stroke-dasharray="1484" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1484;1484;0;0" keyTimes="0;0.38;0.84;1" dur="2.4s" begin="0s"/></circle><circle cx="1800" cy="250" r="236" stroke-dasharray="1484" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1484;1484;0;0" keyTimes="0;0.50;0.96;1" dur="2.4s" begin="0s"/></circle></g></svg>
+<p class="brand" style="position:absolute;left:128px;top:560px;width:900px">Personal Growth Lab</p>
+<div style="position:absolute;left:128px;top:640px;width:1664px"><h1 class="up" style="--i:1">Как студии растут<br>без скидок</h1></div>
+<p class="lead up" style="--i:4;position:absolute;left:128px;top:936px;width:1664px">Найдём, где теряются ваши клиенты, и решим, что делать дальше</p>
+</section></template>
+<template><section id="route" lang="ru" data-transition="fade">
+<h2>Где теряются клиенты</h2>
+<div class="path">
+<div class="step up" style="--i:1"><h3 class="brass">Увидели</h3><p>Знают ли о вас те, кто живёт рядом?</p></div>
+<div class="step up" style="--i:2"><h3 class="brass">Выбрали</h3><p>Понятно ли, чем вы отличаетесь?</p></div>
+<div class="step up" style="--i:3"><h3 class="brass">Записались</h3><p>Сколько человек ждут ответа?</p></div>
+<div class="step up" style="--i:4"><h3 class="brass">Пришли</h3><p>Кто напоминает о записи?</p></div>
+<div class="step up" style="--i:5"><h3 class="brass">Вернулись</h3><p>Кто зовёт на следующий визит?</p></div>
+</div>
+</section></template>
+<template><section id="cost" lang="ru" class="gold" data-transition="fade">
+<h2>Сколько стоят пустые окна</h2>
+<div class="sum">
+<div class="up" style="--i:1"><p class="num">15</p><p class="cap">пустых окон в неделю</p></div>
+<p class="op up" style="--i:2">×</p>
+<div class="up" style="--i:3"><p class="num">$150</p><p class="cap">средний чек</p></div>
+<p class="op up" style="--i:4">×</p>
+<div class="up" style="--i:5"><p class="num">4</p><p class="cap">недели</p></div>
+</div>
+<div class="total up" style="--i:8"><p style="font-size:40px">Не дошло до вас за месяц</p><p class="big">$9 000</p></div>
+<p class="small" style="margin-top:36px">Пример для расчёта. Это верхняя граница: все окна не закроет ни одна студия.</p>
+</section></template>
+<template><section id="alone" lang="ru" data-transition="fade">
+<h2>Почему по отдельности<br>это не работает</h2>
+<div class="rows">
+<div class="row up" style="--i:1"><h3>Только реклама</h3><p class="r brass">Приходят сравнить цену</p></div>
+<div class="row up" style="--i:2"><h3>Только ролики</h3><p class="r brass">Смотрят, но не записываются</p></div>
+<div class="row up" style="--i:3"><h3>Только скидки</h3><p class="r brass">Приходят один раз</p></div>
+<div class="row up" style="--i:4"><h3>Только онлайн-запись</h3><p class="r brass">Записывать некого</p></div>
+</div>
+</section></template>
+<template><section id="rings" lang="ru" data-transition="fade">
+<h2>Система из пяти частей</h2>
+<div class="up" style="--i:2;position:relative;width:1664px;height:368px;margin-top:130px"><svg width="1664" height="368" viewBox="0 0 1664 368" aria-label="Пять соединённых колец: уникальность, ролики, реклама, запись, возврат"><g fill="none" stroke="#e0b264" stroke-width="14"><circle cx="184" cy="184" r="176"/><circle cx="508" cy="184" r="176"/><circle cx="832" cy="184" r="176"/><circle cx="1156" cy="184" r="176"/><circle cx="1480" cy="184" r="176"/></g></svg><p style="position:absolute;left:44px;top:136px;width:280px;text-align:center;font-size:36px;font-weight:700;margin:0;white-space:nowrap">Уникальность</p><p style="position:absolute;left:44px;top:188px;width:280px;text-align:center;font-size:26px;margin:0;white-space:nowrap">за что выбирают</p><p style="position:absolute;left:368px;top:136px;width:280px;text-align:center;font-size:36px;font-weight:700;margin:0;white-space:nowrap">Ролики</p><p style="position:absolute;left:368px;top:188px;width:280px;text-align:center;font-size:26px;margin:0;white-space:nowrap">вас видят</p><p style="position:absolute;left:692px;top:136px;width:280px;text-align:center;font-size:36px;font-weight:700;margin:0;white-space:nowrap">Реклама</p><p style="position:absolute;left:692px;top:188px;width:280px;text-align:center;font-size:26px;margin:0;white-space:nowrap">рядом с вами</p><p style="position:absolute;left:1016px;top:136px;width:280px;text-align:center;font-size:36px;font-weight:700;margin:0;white-space:nowrap">Запись</p><p style="position:absolute;left:1016px;top:188px;width:280px;text-align:center;font-size:26px;margin:0;white-space:nowrap">без переписки</p><p style="position:absolute;left:1340px;top:136px;width:280px;text-align:center;font-size:36px;font-weight:700;margin:0;white-space:nowrap">Возврат</p><p style="position:absolute;left:1340px;top:188px;width:280px;text-align:center;font-size:26px;margin:0;white-space:nowrap">приходят снова</p></div>
+<p class="lead up" style="--i:6;margin-top:110px;width:1400px">Клиентка увидела вас, поняла, чем вы отличаетесь, записалась сама и пришла снова.</p>
+</section></template>
+<template><section id="method" lang="ru" data-transition="fade">
+<h2>Как вас начинают замечать</h2>
+<div style="margin-top:52px;display:grid;grid-template-columns:repeat(3,480px);justify-content:space-between"><div class="up" style="--i:1"><svg width="480" height="440" viewBox="0 0 480 440" data-alt="decorative"><svg x="0" y="14" width="72" height="72" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#c98f6b"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#2a1a14"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#8e1f38"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#f0c9a8"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#f0c9a8"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#2a1a14"/></svg><rect x="84" y="10" width="300" height="84" rx="24" fill="#17322b"/><rect x="110" y="32" width="165" height="13" rx="6" fill="#f6efe2" opacity=".28"/><rect x="110" y="58" width="126" height="17" rx="7" fill="#e0b264" opacity="1"/><svg x="404" y="120" width="72" height="72" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2f6b62"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#7a3d1c"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#f6efe2"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#e8b48f"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#e8b48f"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#7a3d1c"/></svg><rect x="96" y="116" width="300" height="84" rx="24" fill="#17322b"/><rect x="122" y="138" width="165" height="13" rx="6" fill="#f6efe2" opacity=".28"/><rect x="122" y="164" width="126" height="13" rx="7" fill="#f6efe2" opacity="0.28"/><svg x="0" y="226" width="72" height="72" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#8e1f38"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#15110f"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#e0b264"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#c98a63"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#c98a63"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#15110f"/></svg><rect x="84" y="222" width="320" height="84" rx="24" fill="#17322b"/><rect x="110" y="244" width="176" height="13" rx="6" fill="#f6efe2" opacity=".28"/><rect x="110" y="270" width="134" height="17" rx="7" fill="#e0b264" opacity="1"/><svg x="404" y="332" width="72" height="72" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#d9c7a0"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#a8672e"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#1c6a66"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#f3d2b5"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#f3d2b5"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#a8672e"/></svg><rect x="106" y="328" width="290" height="84" rx="24" fill="#17322b"/><rect x="132" y="350" width="160" height="13" rx="6" fill="#f6efe2" opacity=".28"/><rect x="132" y="376" width="122" height="17" rx="7" fill="#e0b264" opacity="1"/></svg><h3 class="brass" style="font-size:52px;margin-top:36px">Находим</h3><p style="font-size:34px;margin-top:12px">за что вас выбирают</p></div><div class="up" style="--i:6"><svg width="480" height="440" viewBox="0 0 480 440" data-alt="decorative"><circle cx="240" cy="215" r="150" fill="none" stroke="#e0b264" stroke-width="32"/><path transform="translate(240 215) scale(78)" d="M0-1C.12-.22 .22-.12 1 0C.22 .12 .12 .22 0 1C-.12 .22-.22 .12-1 0C-.22-.12-.12-.22 0-1Z" fill="#e0b264"/></svg><h3 class="brass" style="font-size:52px;margin-top:36px">Собираем</h3><p style="font-size:34px;margin-top:12px">из этого ваш образ</p></div><div class="up" style="--i:11"><svg width="480" height="440" viewBox="0 0 480 440" data-alt="decorative"><g opacity=".75"><rect x="-20" y="0" width="120" height="202" rx="16" fill="#17322b"/><circle cx="40" cy="72" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="6" y="128" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="112" y="0" width="120" height="202" rx="16" fill="#17322b"/><circle cx="172" cy="72" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="138" y="128" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="244" y="0" width="120" height="202" rx="16" fill="#17322b"/><circle cx="304" cy="72" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="270" y="128" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="376" y="0" width="120" height="202" rx="16" fill="#17322b"/><circle cx="436" cy="72" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="402" y="128" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="-20" y="216" width="120" height="202" rx="16" fill="#17322b"/><circle cx="40" cy="288" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="6" y="344" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="112" y="216" width="120" height="202" rx="16" fill="#17322b"/><circle cx="172" cy="288" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="138" y="344" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="244" y="216" width="120" height="202" rx="16" fill="#17322b"/><circle cx="304" cy="288" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="270" y="344" width="68" height="9" rx="4" fill="#35524a"/></g><g opacity=".75"><rect x="376" y="216" width="120" height="202" rx="16" fill="#17322b"/><circle cx="436" cy="288" r="28" fill="none" stroke="#35524a" stroke-width="8"/><rect x="402" y="344" width="68" height="9" rx="4" fill="#35524a"/></g><rect x="138" y="18" width="204" height="316" rx="26" fill="#e0b264"/><circle cx="240" cy="136" r="62" fill="none" stroke="#14110b" stroke-width="16"/><path transform="translate(240 136) scale(33)" d="M0-1C.12-.22 .22-.12 1 0C.22 .12 .12 .22 0 1C-.12 .22-.22 .12-1 0C-.22-.12-.12-.22 0-1Z" fill="#14110b"/><rect x="180" y="232" width="120" height="13" rx="6" fill="#14110b"/><rect x="202" y="258" width="76" height="13" rx="6" fill="#14110b"/><circle cx="104" cy="350" r="43" fill="#0d211c"/><svg x="67" y="313" width="74" height="74" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#c98f6b"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#2a1a14"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#8e1f38"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#f0c9a8"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#f0c9a8"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#2a1a14"/></svg><circle cx="172" cy="350" r="43" fill="#0d211c"/><svg x="135" y="313" width="74" height="74" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2f6b62"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#7a3d1c"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#f6efe2"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#e8b48f"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#e8b48f"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#7a3d1c"/></svg><circle cx="240" cy="350" r="43" fill="#0d211c"/><svg x="203" y="313" width="74" height="74" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#8e1f38"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#15110f"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#e0b264"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#c98a63"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#c98a63"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#15110f"/></svg><circle cx="308" cy="350" r="43" fill="#0d211c"/><svg x="271" y="313" width="74" height="74" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#d9c7a0"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#a8672e"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#1c6a66"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#f3d2b5"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#f3d2b5"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#a8672e"/></svg><circle cx="376" cy="350" r="43" fill="#0d211c"/><svg x="339" y="313" width="74" height="74" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#4d6f8a"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#3a2118"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#f6efe2"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#eebf9f"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#eebf9f"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#3a2118"/></svg></svg><h3 class="brass" style="font-size:52px;margin-top:36px">Показываем</h3><p style="font-size:34px;margin-top:12px">тем, кто рядом</p></div></div>
+<p class="up" style="--i:18;font-size:38px;font-weight:650;margin-top:40px">Вас запоминают, к вам возвращаются, вас рекомендуют</p>
+</section></template>
+<template><section id="case" lang="ru" class="light" data-transition="fade">
+<h2>Клиенты записываются сами</h2>
+<div style="position:absolute;left:128px;top:400px;width:560px;height:524px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:18px"><p style="font-size:36px">февраль</p><p style="font-size:300px;font-weight:750;letter-spacing:-12px;line-height:0.8">0</p><div style="height:10px;background:#14110b;margin-top:26px"></div></div>
+<div style="position:absolute;left:760px;top:300px;width:1032px;height:624px;box-sizing:border-box;padding:48px 52px;background:#e0b264;animation:wipe 900ms cubic-bezier(0.3,0,0.1,1) both;animation-delay:300ms"><p style="font-size:36px">сентябрь, онлайн-записи за месяц</p><p style="font-size:400px;font-weight:750;letter-spacing:-20px;line-height:1;margin-top:40px">≈300</p></div>
+<p style="position:absolute;left:128px;top:952px;width:1664px;font-size:26px;margin:0">Студия Wellness Embassy, Сан-Диего. Пример одной студии, а не обещание результата.</p>
+</section></template>
+<template><section id="angela" lang="ru" data-transition="fade">
+<img src="img/preza-angela.jpg" alt="Анжела, владелица студии Wellness Embassy" style="position:absolute;left:0;top:0;width:860px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:960px;top:128px;width:832px;height:824px;display:flex;flex-direction:column;justify-content:center;gap:56px"><h2 class="up" style="--i:1;font-size:84px">«Клиенты просто сами записываются, без моего участия»</h2><div class="up" style="--i:4"><p style="font-size:38px;font-weight:650">Анжела, владелица Wellness Embassy</p><p class="small" style="margin-top:8px">Сан-Диего. Перевод с английского</p></div></div>
+</section></template>
+<template><section id="time" lang="ru" class="light" data-transition="fade">
+<h2>Как у вас появляется время</h2>
+<div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:center">
+<div class="up" style="--i:1"><svg width="600" height="600" viewBox="30 30 540 540" data-alt="decorative"><path d="M303.8 110.0A190 190 0 0 1 459.6 196.9" fill="none" stroke="#14110b" stroke-width="50"/><path d="M463.6 203.4A190 190 0 0 1 489.1 282.0" fill="none" stroke="#8e1f38" stroke-width="50"/><path d="M489.7 289.6A190 190 0 0 1 414.7 451.4" fill="none" stroke="#14110b" stroke-width="50"/><path d="M408.6 455.9A190 190 0 0 1 332.1 487.3" fill="none" stroke="#8e1f38" stroke-width="50"/><path d="M324.6 488.4A190 190 0 0 1 157.5 425.7" fill="none" stroke="#14110b" stroke-width="50"/><path d="M152.6 419.9A190 190 0 0 1 113.2 334.9" fill="none" stroke="#8e1f38" stroke-width="50"/><path d="M112.0 327.4A190 190 0 0 1 172.2 159.4" fill="none" stroke="#14110b" stroke-width="50"/><path d="M177.9 154.4A190 190 0 0 1 296.2 110.0" fill="none" stroke="#8e1f38" stroke-width="50"/><circle cx="480.7" cy="241.3" r="46" fill="#f6efe2"/><circle cx="480.7" cy="241.3" r="39" fill="#8e1f38"/><svg x="445.7" y="206.3" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#f6efe2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17.500h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H23l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z"/></svg><circle cx="372.1" cy="475.8" r="46" fill="#f6efe2"/><circle cx="372.1" cy="475.8" r="39" fill="#8e1f38"/><svg x="337.1" y="440.8" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#f6efe2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="15" width="22" height="19" rx="3.500"/><path d="M13 21.500h22M19 12v5M29 12v5"/></svg><circle cx="127.6" cy="379.9" r="46" fill="#f6efe2"/><circle cx="127.6" cy="379.9" r="39" fill="#8e1f38"/><svg x="92.6" y="344.9" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#f6efe2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21v6h4l12 6V15l-12 6ZM33 20.500c1.600 2 1.600 5 0 7M18 27.500l1.800 7"/></svg><circle cx="233.2" cy="122.1" r="46" fill="#f6efe2"/><circle cx="233.2" cy="122.1" r="39" fill="#8e1f38"/><svg x="198.2" y="87.1" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#f6efe2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17.500h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H23l-6 5v-5h-3a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z"/></svg><g opacity="0.55"><svg x="225.0" y="225.0" width="150" height="150" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2f6b62"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#7a3d1c"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#f6efe2"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#e8b48f"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#e8b48f"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#7a3d1c"/></svg></g></svg><h3 style="font-size:46px;margin-top:8px">Сейчас</h3><p style="margin-top:6px">переписка, запись и реклама на вас</p></div>
+<div class="up" style="--i:9"><svg width="600" height="600" viewBox="30 30 540 540" data-alt="decorative"><path d="M303.8 110.0A190 190 0 0 1 459.6 196.9" fill="none" stroke="#14110b" stroke-width="50"/><path d="M463.6 203.4A190 190 0 0 1 471.6 381.6" fill="none" stroke="#14110b" stroke-width="50"/><path d="M468.2 388.4A190 190 0 0 1 320.8 488.9" fill="none" stroke="#14110b" stroke-width="50"/><path d="M313.2 489.5A190 190 0 0 1 150.3 417.0" fill="none" stroke="#14110b" stroke-width="50"/><path d="M145.7 410.9A190 190 0 0 1 296.2 110.0" fill="none" stroke="#e0b264" stroke-width="74"/><svg x="75.8" y="299.8" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#14110b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34C12 26 14 16 20 16c2.400 0 4 2 4 3.200C24 18 25.600 16 28 16c6 0 8 10-4 18Z"/></svg><svg x="92.1" y="177.0" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#14110b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7ZM31 22h2.500a3.500 3.500 0 0 1 0 7H31M19 12v4M25 12v4"/></svg><svg x="180.6" y="90.3" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#14110b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="5.500"/><path d="M24 11.500v3M24 33.500v3M11.500 24h3M33.500 24h3M15.200 15.200l2.100 2.100M30.700 30.700l2.100 2.100M15.200 32.800l2.100-2.100M30.700 17.300l2.100-2.100"/></svg><g opacity="1"><svg x="210.0" y="210.0" width="180" height="180" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#2f6b62"/><path d="M12 38V21C12 5 36 5 36 21V38Z" fill="#7a3d1c"/><path d="M7.5 41C11 33 37 33 40.5 41A24 24 0 0 1 7.5 41Z" fill="#f6efe2"/><rect x="20" y="27" width="8" height="10" rx="4" fill="#e8b48f"/><ellipse cx="24" cy="21.5" rx="7.6" ry="9" fill="#e8b48f"/><path d="M15.5 21C16 9 32 9 32.5 21C29 18 27 15 25.5 13C23 17 19 19 15.5 21Z" fill="#7a3d1c"/></svg></g></svg><h3 style="font-size:46px;margin-top:8px">С системой</h3><p style="margin-top:6px">клиентки те же, свободное время ваше</p></div>
+</div>
+</section></template>
+<template><section id="weeks" lang="ru" class="light" data-transition="fade">
+<h2>Два месяца по шагам</h2>
+<div class="rows" style="margin-top:80px;gap:16px">
+<div class="row up" style="--i:1;grid-template-columns:260px 1fr;padding:26px 40px"><h3 style="font-size:52px">1–2</h3><p class="r">Цифры, уникальность, предложение, профиль</p></div>
+<div class="row up" style="--i:2;grid-template-columns:260px 1fr;padding:26px 40px"><h3 style="font-size:52px">3–4</h3><p class="r">Онлайн-запись, подтверждения, напоминания</p></div>
+<div class="row up" style="--i:3;grid-template-columns:260px 1fr;padding:26px 40px"><h3 style="font-size:52px">5–6</h3><p class="r">Ролики и реклама на свой район</p></div>
+<div class="row up" style="--i:4;grid-template-columns:260px 1fr;padding:26px 40px"><h3 style="font-size:52px">7</h3><p class="r">Возврат клиентов и отзывы</p></div>
+<div class="row up" style="--i:5;grid-template-columns:260px 1fr;padding:26px 40px"><h3 style="font-size:52px">8</h3><p class="r">Сравниваем «было и стало», план на 90 дней</p></div>
+</div>
+<p class="small" style="margin-top:32px">Номера недель. Порядок частей подстраиваем под студию.</p>
+</section></template>
+<template><section id="together" lang="ru" data-transition="fade">
+<h2>Кто что делает</h2>
+<div class="two">
+<div class="pane up" style="--i:1"><h3>Вы</h3><p>Рассказываете о студии и клиентах</p><p>Снимаете ролики на телефон по плану</p><p>Говорите, что сработало, а что нет</p></div>
+<div class="pane hot up" style="--i:3"><h3>Мы</h3><p>Помогаем найти, за что вас выбирают</p><p>Даём план роликов, рекламы и записи</p><p>Проверяем и говорим, что исправить</p></div>
+</div>
+</section></template>
+<template><section id="solution" lang="ru" data-transition="fade">
+<h2>Ваша задача и решение</h2>
+<div style="margin-top:76px;display:flex;flex-direction:column;gap:22px">
+<div style="display:grid;grid-template-columns:590px 72px 1fr;gap:36px;align-items:center"><div class="up" style="--i:1;background:#8e1f38;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.1">Мало клиентов</p></div><div class="up" style="--i:2"><svg width="72" height="40" viewBox="0 0 72 40" data-alt="decorative"><path d="M4 20H64M48 5L65 20L48 35" fill="none" stroke="#e0b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="up" style="--i:3;background:#e0b264;color:#14110b;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.12">Ролики и реклама на ваш район</p></div></div>
+<div style="display:grid;grid-template-columns:590px 72px 1fr;gap:36px;align-items:center"><div class="up" style="--i:4;background:#8e1f38;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.1">Идут только на скидку</p></div><div class="up" style="--i:5"><svg width="72" height="40" viewBox="0 0 72 40" data-alt="decorative"><path d="M4 20H64M48 5L65 20L48 35" fill="none" stroke="#e0b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="up" style="--i:6;background:#e0b264;color:#14110b;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.12">Показываем, за что выбирают вас</p></div></div>
+<div style="display:grid;grid-template-columns:590px 72px 1fr;gap:36px;align-items:center"><div class="up" style="--i:7;background:#8e1f38;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.1">Всё держится на вас</p></div><div class="up" style="--i:8"><svg width="72" height="40" viewBox="0 0 72 40" data-alt="decorative"><path d="M4 20H64M48 5L65 20L48 35" fill="none" stroke="#e0b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="up" style="--i:9;background:#e0b264;color:#14110b;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.12">Клиентки записываются сами, напоминания уходят без вас</p></div></div>
+<div style="display:grid;grid-template-columns:590px 72px 1fr;gap:36px;align-items:center"><div class="up" style="--i:10;background:#8e1f38;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.1">Приходят один раз</p></div><div class="up" style="--i:11"><svg width="72" height="40" viewBox="0 0 72 40" data-alt="decorative"><path d="M4 20H64M48 5L65 20L48 35" fill="none" stroke="#e0b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="up" style="--i:12;background:#e0b264;color:#14110b;border-radius:24px;height:144px;box-sizing:border-box;padding:0px 40px;display:flex;align-items:center"><p style="font-size:42px;font-weight:650;letter-spacing:-1px;line-height:1.12">Система приглашает их снова</p></div></div>
+</div>
+</section></template>
+<template><section id="levels" lang="ru" class="light" data-transition="fade">
+<h2>Как вам удобнее это сделать?</h2>
+<div class="three">
+<div class="lvl  up" style="--i:1"><h3>С куратором</h3><p style="font-size:38px">Делаете сами, куратор проверяет</p><p style="font-size:32px;margin-top:auto">Если работаете одна</p></div>
+<div class="lvl mid up" style="--i:3"><h3>Коучинг</h3><p style="font-size:38px">Проверяет Малена, систему записи настраиваем мы</p><p style="font-size:32px;margin-top:auto">Если есть сотрудник или студия растёт</p></div>
+<div class="lvl  up" style="--i:5"><h3>Личное ведение</h3><p style="font-size:38px">Стратегию, съёмку, рекламу и запись делаем вместе</p><p style="font-size:32px;margin-top:auto">Если есть команда и почти нет времени</p></div>
+</div>
+</section></template>
+<template><section id="price1" lang="ru" data-transition="fade">
+<p class="brass" style="font-size:56px;font-weight:700">С куратором</p>
+<p class="price up" style="--i:1;margin-top:56px">$1 500</p>
+<div style="margin-top:84px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px"><div class="up" style="--i:4;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Уроки по каждому шагу</p></div><div class="up" style="--i:5;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Понятный план на два месяца</p></div><div class="up" style="--i:6;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Куратор проверяет задания</p></div></div>
+<p class="small" style="margin-top:auto">За два месяца. Рекламный бюджет отдельно.</p>
+</section></template>
+<template><section id="price2" lang="ru" data-transition="fade">
+<p class="brass" style="font-size:56px;font-weight:700">Коучинг</p>
+<p class="price up" style="--i:1;margin-top:56px">$3 000</p>
+<div style="margin-top:84px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px"><div class="up" style="--i:4;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Всё из уровня с куратором</p></div><div class="up" style="--i:5;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Задания проверяет Малена</p></div><div class="up" style="--i:6;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Систему записи настраиваем мы, если ролики сняты за 3 недели</p></div></div>
+<p class="small" style="margin-top:auto">За два месяца. Рекламный бюджет отдельно.</p>
+</section></template>
+<template><section id="price3" lang="ru" data-transition="fade">
+<p class="brass" style="font-size:56px;font-weight:700">Личное ведение</p>
+<p class="price up" style="--i:1;margin-top:56px">$6 000</p>
+<div style="margin-top:84px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px"><div class="up" style="--i:4;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Стратегия под вашу студию</p></div><div class="up" style="--i:5;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Съёмка и реклама вместе с нами</p></div><div class="up" style="--i:6;border-top:4px solid #e0b264;padding-top:28px"><p style="font-size:40px;line-height:1.25">Систему записи настраиваем мы</p></div></div>
+<p class="small" style="margin-top:auto">За два месяца. Рекламный бюджет отдельно.</p>
+</section></template>
+<template><section id="start" lang="ru" data-transition="fade">
+<h2>Как начинаем</h2>
+<div class="rows" style="gap:28px;margin-top:100px">
+<div class="row up" style="--i:1;padding:48px 48px"><h3 class="brass" style="font-size:56px">Сегодня</h3><p class="r" style="font-size:42px">Договор и оплата, доступ к урокам</p></div>
+<div class="row up" style="--i:3;padding:48px 48px"><h3 class="brass" style="font-size:56px">В первые дни</h3><p class="r" style="font-size:42px">Знакомство с куратором, ваши цифры в одной таблице</p></div>
+<div class="row up" style="--i:5;padding:48px 48px"><h3 class="brass" style="font-size:56px">Первый созвон</h3><p class="r" style="font-size:42px">Находим, за что вас выбирают, и ставим план на две недели</p></div>
+</div>
+</section></template>
+<script>
+/* Стрелки, пробел, касание справа и слева, свайп. На слайде «Как вам удобнее» нажатие на вариант открывает его цену. Номер и Enter открывает любой слайд. С ?k в адресе показ кончается до цен. F: на весь экран */
+const T=[...document.querySelectorAll('template')],S=document.getElementById('s');let i=0,num='',tm;
+const fit=()=>{const w=innerWidth,h=innerHeight,r=h>w&&w<700,k=r?Math.min(h/1920,w/1080):Math.min(w/1920,h/1080);S.style.transform=(r?'rotate(90deg) ':'')+`scale(${k}) translate(-50%,-50%)`};
+const show=n=>{i=Math.max(0,Math.min(T.length-1,n));S.replaceChildren(T[i].content.cloneNode(true));document.body.style.backgroundColor=getComputedStyle(S.firstElementChild).backgroundColor;document.getElementById('p').style.transform=`scaleX(${Math.min(1,(i+1)/T.length)})`;document.getElementById('l').textContent='Слайд '+(i+1);try{history.replaceState(null,'','#'+(i+1))}catch(e){}};
+let pick=false,last=0;/* цена выбрана нажатием или номером: дальше сразу «Как начинаем» */
+const LV=12,ST=T.length-1,END=new URLSearchParams(location.search).has('k')?LV:ST,isP=n=>n>LV&&n<ST;
+const next=()=>{if(i>=END)return;if(isP(i)&&pick){last=i;return show(ST)}show(i+1)},prev=()=>{if(i===ST&&pick)return show(last);if(isP(i)&&pick){pick=false;return show(LV)}if(i===LV+1)pick=false;if(i)show(i-1)};
+S.addEventListener('click',e=>{const c=e.target.closest('.lvl');if(c&&i===LV&&END>LV){pick=true;show(LV+1+[...S.querySelectorAll('.lvl')].indexOf(c))}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^[0-9]$/.test(e.key)){num+=e.key;clearTimeout(tm);tm=setTimeout(()=>num='',4000);return}if(e.key==='Enter'&&num){const n=+num;num='';if(n>0&&n<=END+1){pick=isP(n-1);show(n-1)}return}if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')show(0);else if(/^[fа]$/i.test(e.key)){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}});
+let d=null;addEventListener('pointerdown',e=>d=[e.clientX,e.clientY]);addEventListener('pointerup',e=>{if(!d)return;if(i===LV&&END>LV&&e.target.closest('.lvl')&&Math.abs(e.clientX-d[0])+Math.abs(e.clientY-d[1])<12){d=null;return}const r=innerHeight>innerWidth&&innerWidth<700,L=r?innerHeight:innerWidth,a=r?e.clientY:e.clientX,z=a-(r?d[1]:d[0]);d=null;if(Math.abs(z)>40)z<0?next():prev();else a>L*.33?next():prev()});addEventListener('pointercancel',()=>d=null);
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=+location.hash.slice(1);if(n&&n-1!==i&&n<=END+1)show(n-1)});fit();show(Math.min((+location.hash.slice(1)||1)-1,END));
+</script></body></html>

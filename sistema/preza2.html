@@ -185,9 +185,9 @@ p { font-size:34px; line-height:1.35; }
 </div>
 </section></template>
 <script>const OTZ=[[0,3,'Анжела, сколько записей было в прошлом месяце?'],[3.04,3.2,'Боже, 302.'],[6.24,1.8,'А полгода назад?'],[8.6,2.2,'Студии ещё даже не было.'],[11.2,5.2,'Я открыла её с нуля и сразу пошла в Personal Growth Lab.'],[16.48,1.4,'Спасибо за доверие.'],[17.92,2.5,'Да! Теперь весь мой контент отснят,'],[20.48,3,'вы ведёте рекламу и настроили запись.'],[23.52,6.2,'Клиенты просто заходят и записываются сами, даже без моего участия.'],[29.76,4.4,'Мне нравится, что я работаю с клиентами, а не живу в переписках.'],[34.24,5.3,'За полгода мы выросли с нуля до 50 тысяч подписчиков.'],[39.6,4.5,'А лучшее в работе с вами: у меня есть свой личный дашборд,'],[44.16,3.6,'где видны записи, вся статистика и что происходит.'],[47.76,3.5,'Я всегда знаю, что на самом деле в моём бизнесе.'],[51.36,3,'Теперь мне правда приходится расширять студию.']];
-/* Стрелки, пробел, касание, свайп. Номер и Enter открывает слайд. F на весь экран. ?k: показ до цен */
+/* Стрелки, пробел, касание, свайп. Номер и Enter открывает слайд. F на весь экран. ?k: без цен, для клиенток */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],S=$('#s');
-const st={steps:[],win:15,chk:150,own:false,ring:-1,live:0},fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+const st={steps:[],win:15,chk:150,own:false,ring:-1,live:0,pick:-1},fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,' ');
 const sum=()=>st.win*st.chk*4,vis=n=>{const d=n%10,h=n%100;return h>10&&h<15?'визитов':d===1?'визит':d>1&&d<5?'визита':'визитов'};
 const ic=(d,s=5)=>`<svg viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const AR='<svg width="72" height="40" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 20H64M48 5L65 20L48 35" fill="none" stroke="#e0b264" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -215,13 +215,14 @@ angela:()=>`<section class="x light"><div class="vd"><video src="vid/angela.mp4"
 ready:()=>`<section class="x light"><h2>Что соберём за два месяца</h2><div class="six">${[['Уникальность','За что выбирают именно вас','недели 1–2','<circle cx="46" cy="46" r="38"/><circle cx="46" cy="46" r="13" fill="currentColor"/>'],['Профиль','Сразу ясно, кто вы и как записаться','недели 1–2','<rect x="20" y="8" width="52" height="76" rx="12"/><circle cx="46" cy="34" r="10"/><path d="M33 62h26"/>'],['Онлайн-запись','С подтверждениями и напоминаниями','недели 3–4','<rect x="10" y="18" width="72" height="64" rx="12"/><path d="M10 38h72M30 8v18M62 8v18M34 60l9 9 17-18"/>'],['Ролики','Снимаете на телефон по готовому плану','недели 5–6','<rect x="10" y="16" width="72" height="60" rx="12"/><path d="M39 34v24l20-12z" fill="currentColor"/>'],['Реклама','Её видят те, кто живёт рядом','недели 5–6','<path d="M46 84S16 56 16 36a30 30 0 0 1 60 0c0 20-30 48-30 48z"/><circle cx="46" cy="36" r="10"/>'],['Возврат и цифры','Кто вернулся и сколько стоит клиент','недели 7–8','<path d="M78 46a32 32 0 1 1-10-23M70 8v17H53"/><path d="M34 58V46M46 58V34M58 58V42"/>']].map((x,j)=>`<div class="it up" style="--i:${j+1}">${ic(x[3])}<em>${x[2]}</em><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>`,
 solution:()=>{const k=st.steps.length?[...st.steps].sort():[0,1,2,3,4],n=k.length,h=[250,220,160,122,98][n-1],f=[58,54,46,42,38][n-1];return `<section class="x"><h2>Ваша задача и решение</h2><div class="so" style="--h:${h}px;--f:${f}px">${k.map((j,z)=>`<div><div class="q up" style="--i:${z*3+1}">${P[j][2]}</div><div class="up" style="--i:${z*3+2}">${AR}</div><div class="w up" style="--i:${z*3+3}">${P[j][3]}</div></div>`).join('')}</div>${st.own?`<div class="bot up" style="--i:${n*3+2}"><p>Сейчас до вас не доходит в месяц</p><b><small>до </small>${fmt(sum())}</b></div>`:''}</section>`},
 levels:tpl('levels'),
+bye:()=>{const n=['С куратором','Коучинг','Личное ведение'][st.pick];return `<section class="x gold" style="justify-content:center"><h1 class="up" style="--i:1">${n?'Вам ближе<br>«'+n+'»':'Какой вариант<br>вам ближе?'}</h1><p class="lead up" style="--i:4;margin-top:64px;max-width:1300px;font-size:52px">Напишите нам об этом. Ответим на вопросы и расскажем, как начать.</p></section>`},
 p1:price('С куратором',1500,['Уроки по каждому шагу','Понятный план на два месяца','Куратор проверяет задания']),
 p2:price('Коучинг',3000,['Всё из уровня с куратором','Задания проверяет Малена','Систему записи настраиваем мы, если ролики сняты за&nbsp;3&nbsp;недели']),
 p3:price('Личное ведение',6000,['Стратегия под вашу студию','Съёмка и реклама вместе с нами','Систему записи настраиваем мы']),
 start:tpl('start'),method:tpl('method'),time:tpl('time'),together:tpl('together')};
 function fld(k,t,c,w){const b=(d,s,n)=>`<button data-calc="${k},${d}" aria-label="${n}"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">${s}</svg></button>`;return `<div class="fld"><div class="in">${b(-1,'<path d="M6 18h24"/>','Меньше')}${c?`<span class="c" style="margin-left:22px">${c}</span>`:''}<input data-in="${k}" type="number" inputmode="numeric" min="0" max="999" value="${st[k]}" aria-label="${t}" style="width:${w*.68+.25}em;">${b(1,'<path d="M6 18h24M18 6v24"/>','Больше')}</div><p>${t}</p></div>`}
-const O=['cover','route','calc','rings','live','angela','ready','solution','levels','p1','p2','p3','start'],X=[['method','Как вас замечают'],['time','Как появляется время'],['together','Кто что делает']];
-const LV=O.indexOf('levels'),ST=O.length-1,K=new URLSearchParams(location.search).has('k'),END=K?LV:ST,isP=n=>n>LV&&n<ST;
+const K=new URLSearchParams(location.search).has('k'),O=K?['cover','route','calc','rings','live','angela','ready','solution','levels','bye']:['cover','route','calc','rings','live','angela','ready','solution','levels','p1','p2','p3','start'],X=[['method','Как вас замечают'],['time','Как появляется время'],['together','Кто что делает']];
+const LV=O.indexOf('levels'),ST=O.length-1,END=ST,isP=n=>!K&&n>LV&&n<ST;
 let i=0,ex=null,pick=false,last=0,num='',tm;
 const M='<button class="mr" data-more aria-label="Ещё слайды" aria-expanded="false"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><circle cx="6" cy="18" r="4"/><circle cx="18" cy="18" r="4"/><circle cx="30" cy="18" r="4"/></svg></button><div class="mn" hidden>'+X.map(x=>`<button data-ex="${x[0]}">${x[1]}</button>`).join('')+'</div>';
 const fit=()=>{const w=innerWidth,h=innerHeight,r=h>w&&w<700,k=r?Math.min(h/1920,w/1080):Math.min(w/1920,h/1080);S.style.transform=(r?'rotate(90deg) ':'')+`scale(${k}) translate(-50%,-50%)`};
@@ -230,7 +231,7 @@ const live=n=>{st.live=n;$$('.sc').forEach((x,j)=>x.classList.toggle('on',j===n)
 const draw=(k)=>{S.innerHTML=V[k]();const c=S.firstElementChild;c.insertAdjacentHTML('beforeend',K?'':M);document.body.style.backgroundColor=getComputedStyle(c).backgroundColor;calc();if(k==='live')live(st.live);const v=$('video');if(v){v.ontimeupdate=()=>{const t=v.currentTime,o=OTZ.find(x=>t>=x[0]&&t<x[0]+x[1]);$('.sub').innerHTML=o&&!v.paused?'<span>'+o[2]+'</span>':''};v.onplay=()=>$('.vd').classList.add('go');v.onpause=v.onended=()=>$('.vd')?.classList.remove('go')}};
 const show=(n,back)=>{ex=null;i=Math.max(0,Math.min(END,n));if(O[i]==='live')st.live=back?4:0;if(O[i]==='rings')st.ring=-1;draw(O[i]);$('#p').style.transform=`scaleX(${(i+1)/O.length})`;$('#l').textContent='Слайд '+(i+1);try{history.replaceState(null,'','#'+(i+1))}catch(e){}};
 const next=()=>{if(ex)return show(i);if(O[i]==='live'&&st.live<4)return live(st.live+1);if(i>=END)return;if(isP(i)&&pick){last=i;return show(ST)}show(i+1)};
-const prev=()=>{if(ex)return show(i);if(O[i]==='live'&&st.live>0)return live(st.live-1);if(i===ST&&pick)return show(last);if(isP(i)&&pick){pick=false;return show(LV)}if(i===LV+1)pick=false;if(i)show(i-1,true)};
+const prev=()=>{if(ex)return show(i);if(O[i]==='live'&&st.live>0)return live(st.live-1);if(i===ST&&pick)return show(last);if(isP(i)&&pick){pick=false;return show(LV)}if(i===LV+1){pick=false;st.pick=-1}if(i)show(i-1,true)};
 const HOT='button,input,.in,.mn,.lvl,video';
 S.addEventListener('click',e=>{const t=e.target.closest('button,.lvl');if(!t)return;const d=t.dataset;
 if(d.step){const n=+d.step,a=st.steps.indexOf(n);a<0?st.steps.push(n):st.steps.splice(a,1);t.classList.toggle('on',a<0);t.setAttribute('aria-pressed',a<0)}
@@ -240,7 +241,8 @@ else if(d.live)live(+d.live);
 else if('vid' in d){const v=$('video');v.paused?v.play():v.pause()}
 else if('more' in d){const m=$('.mn');m.hidden=!m.hidden;t.setAttribute('aria-expanded',!m.hidden)}
 else if(d.ex){ex=d.ex;draw(ex)}
-else if(t.matches('.lvl')&&!ex&&END>LV){pick=true;show(LV+1+$$('.lvl').indexOf(t))}
+else if(t.matches('.lvl')&&!ex&&K){st.pick=$$('.lvl').indexOf(t);show(LV+1)}
+else if(t.matches('.lvl')&&!ex){pick=true;show(LV+1+$$('.lvl').indexOf(t))}
 if(t.matches('button'))t.blur()});
 S.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=Math.max(0,Math.min(999,parseInt(e.target.value)||0));st[k]=v;st.own=true;if(e.target.value.length>3)e.target.value=v;calc()});
 S.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
@@ -248,7 +250,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.tar
 if(/^[0-9]$/.test(e.key)){num+=e.key;clearTimeout(tm);tm=setTimeout(()=>num='',4000);return}if(e.key==='Enter'&&num){const n=+num;num='';if(n>0&&n<=END+1){pick=isP(n-1);show(n-1)}return}
 if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')show(0);else if(e.key==='Escape'&&ex)show(i);else if(/^[fа]$/i.test(e.key)){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}});
 let d=null;addEventListener('pointerdown',e=>d=[e.clientX,e.clientY,e.target.closest?.(HOT)]);
-addEventListener('pointerup',e=>{if(!d)return;const r=innerHeight>innerWidth&&innerWidth<700,W=r?innerHeight:innerWidth,a=r?e.clientY:e.clientX,z=a-(r?d[1]:d[0]),h=d[2]&&!(d[2].matches('.lvl')&&END===LV);d=null;if(Math.abs(z)>60){z<0?next():prev();return}if(h)return;if($('.mn:not([hidden])')){$('.mn').hidden=true;return}if(document.activeElement?.matches('input')){document.activeElement.blur();return}a>W*.33?next():prev()});
+addEventListener('pointerup',e=>{if(!d)return;const r=innerHeight>innerWidth&&innerWidth<700,W=r?innerHeight:innerWidth,a=r?e.clientY:e.clientX,z=a-(r?d[1]:d[0]),h=d[2];d=null;if(Math.abs(z)>60){z<0?next():prev();return}if(h)return;if($('.mn:not([hidden])')){$('.mn').hidden=true;return}if(document.activeElement?.matches('input')){document.activeElement.blur();return}a>W*.33?next():prev()});
 addEventListener('pointercancel',()=>d=null);addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=+location.hash.slice(1);if(n&&n-1!==i&&n<=END+1)show(n-1)});
 fit();show((+location.hash.slice(1)||1)-1);
 </script></body></html>
