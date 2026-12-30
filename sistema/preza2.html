@@ -239,13 +239,13 @@ start:tpl('start'),method:tpl('method'),time:tpl('time')};
 function fld(k,t,c,w){const b=(d,s,n)=>`<button data-calc="${k},${d}" aria-label="${n}"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">${s}</svg></button>`;return `<div class="fld"><div class="in">${b(-1,'<path d="M6 18h24"/>','Меньше')}${c?`<span class="c" style="margin-left:22px">${c}</span>`:''}<input data-in="${k}" type="number" inputmode="numeric" min="0" max="999" value="${st[k]}" aria-label="${t}" style="width:${w*.68+.25}em;">${b(1,'<path d="M6 18h24M18 6v24"/>','Больше')}</div><p>${t}</p></div>`}
 const K=new URLSearchParams(location.search).has('k'),O=K?['cover','route','calc','rings','live','angela','ready','solution','levels','bye']:['cover','route','calc','rings','live','angela','ready','solution','levels','p1','p2','p3','start'],X=[['method','Как вас замечают'],['time','Как появляется время']];
 const LV=O.indexOf('levels'),ST=O.length-1,END=ST,isP=n=>!K&&n>LV&&n<ST;
-let i=0,ex=null,pick=false,last=0,num='',tm;
+let TX=null,i=0,ex=null,pick=false,last=0,num='',tm;
 const M='<button class="mr" data-more aria-label="Ещё слайды" aria-expanded="false"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><circle cx="6" cy="18" r="4"/><circle cx="18" cy="18" r="4"/><circle cx="30" cy="18" r="4"/></svg></button><div class="mn" hidden>'+X.map(x=>`<button data-ex="${x[0]}">${x[1]}</button>`).join('')+'</div>';
 const fit=()=>{const w=innerWidth,h=innerHeight,r=h>w&&w<700,k=r?Math.min(h/1920,w/1080):Math.min(w/1920,h/1080);S.style.transform=(r?'rotate(90deg) ':'')+`scale(${k}) translate(-50%,-50%)`};
-const calc=()=>{const a=$('#cs');if(!a)return;a.innerHTML='<small>до </small>'+fmt(sum());$('#cw').textContent=st.own?'Не дошло до вас за месяц':'Пример: не дошло за месяц'};
+const calc=()=>{const a=$('#cs');if(!a)return;TX&&TX(now());a.innerHTML='<small>до </small>'+fmt(sum());$('#cw').textContent=st.own?'Не дошло до вас за месяц':'Пример: не дошло за месяц'};
 const live=n=>{st.live=n;$$('.sc').forEach((x,j)=>x.classList.toggle('on',j===n));$$('.tl button').forEach((x,j)=>{x.className=j===n?'on':j<n?'was':''});$('.you h3').textContent=L[n][2];$('.clk').textContent=['21:40','21:42','21:43','14:00','12:00'][n];$('.clk').style.color=n?'':'#f6efe2'};
 const draw=(k)=>{S.innerHTML=V[k]();const c=S.firstElementChild;c.insertAdjacentHTML('beforeend',K?'':M);document.body.style.backgroundColor=getComputedStyle(c).backgroundColor;calc();if(k==='live')live(st.live);const v=$('video');if(v){v.ontimeupdate=()=>{const t=v.currentTime,o=OTZ.find(x=>t>=x[0]&&t<x[0]+x[1]);$('.sub').innerHTML=o&&!v.paused?'<span>'+o[2]+'</span>':''};v.onplay=()=>$('.vd').classList.add('go');v.onpause=v.onended=()=>$('.vd')?.classList.remove('go')}};
-const show=(n,back)=>{ex=null;i=Math.max(0,Math.min(END,n));if(O[i]==='live')st.live=back?4:0;if(O[i]==='rings')st.ring=-1;draw(O[i]);if(O[i]==='rings'){const g=$('.rg');setTimeout(()=>{g.offsetWidth;g.classList.add('go')},120)}$('#p').style.transform=`scaleX(${(i+1)/O.length})`;$('#l').textContent='Слайд '+(i+1);try{history.replaceState(null,'','#'+(i+1))}catch(e){}};
+const show=(n,back)=>{ex=null;i=Math.max(0,Math.min(END,n));if(O[i]==='live')st.live=back?4:0;if(O[i]==='rings')st.ring=-1;draw(O[i]);if(O[i]==='rings'){const g=$('.rg');setTimeout(()=>{g.offsetWidth;g.classList.add('go')},120)}$('#p').style.transform=`scaleX(${(i+1)/O.length})`;$('#l').textContent='Слайд '+(i+1);try{history.replaceState(null,'','#'+(i+1))}catch(e){}TX&&TX(now())};
 const next=()=>{if(ex)return show(i);if(O[i]==='live'&&st.live<4)return live(st.live+1);if(i>=END)return;if(isP(i)&&pick){last=i;return show(ST)}show(i+1)};
 const prev=()=>{if(ex)return show(i);if(O[i]==='live'&&st.live>0)return live(st.live-1);if(i===ST&&pick)return show(last);if(isP(i)&&pick){pick=false;return show(LV)}if(i===LV+1){pick=false;st.pick=-1}if(i)show(i-1,true)};
 const HOT='button,input,.in,.mn,.lvl,video';
@@ -268,5 +268,14 @@ if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventD
 let d=null;addEventListener('pointerdown',e=>d=[e.clientX,e.clientY,e.target.closest?.(HOT)]);
 addEventListener('pointerup',e=>{if(!d)return;const r=innerHeight>innerWidth&&innerWidth<700,W=r?innerHeight:innerWidth,a=r?e.clientY:e.clientX,z=a-(r?d[1]:d[0]),h=d[2];d=null;if(Math.abs(z)>60){z<0?next():prev();return}if(h)return;if($('.mn:not([hidden])')){$('.mn').hidden=true;return}if(document.activeElement?.matches('input')){document.activeElement.blur();return}a>W*.33?next():prev()});
 addEventListener('pointercancel',()=>d=null);addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=+location.hash.slice(1);if(n&&n-1!==i&&n<=END+1)show(n-1)});
+/* связь подсказки и презентации: только номер слайда и числа калькулятора */
+function LINK(room,me,got){const T='realtime:beauty-'+room,Q=[];let w,r=0,ok=false,bc;const se=(ev,p)=>{const x={from:me,...p};try{bc&&bc.postMessage(x)}catch(e){}if(ok)w.send(JSON.stringify({topic:T,event:'broadcast',payload:{type:'broadcast',event:'s',payload:x},ref:String(++r)}))},inb=x=>{if(x&&x.from&&x.from!==me)got(x)};
+try{bc=new BroadcastChannel(T);bc.onmessage=e=>inb(e.data)}catch(e){}
+const op=()=>{try{w=new WebSocket('wss://ifrufkgqwrkexuzffzaw.supabase.co/realtime/v1/websocket?apikey=sb_publishable_Zb5gBbcA7nvz9qz2nu5tLQ_yOTKfnZB&vsn=1.0.0')}catch(e){return}let hb;
+w.onopen=()=>{w.send(JSON.stringify({topic:T,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}},ref:String(++r),join_ref:'1'}));hb=setInterval(()=>w.readyState===1&&w.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++r)})),25000)};
+w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}if(d.topic!==T)return;if(d.event==='phx_reply'&&!ok&&d.payload.status==='ok'){ok=true;se('s',{hi:1})}else if(d.event==='broadcast')inb(d.payload.payload)};
+w.onclose=()=>{ok=false;clearInterval(hb);setTimeout(op,3000)}};op();setTimeout(()=>se('s',{hi:1}),200);return p=>se('s',p)}
+let RM=null;try{RM=!K&&localStorage.getItem('beauty-room')}catch(e){}
+const now=()=>({s:i+1,win:st.win,chk:st.chk,own:st.own});if(RM)TX=LINK(RM,'deck',x=>{if(x.hi)TX(now())});
 fit();show((+location.hash.slice(1)||1)-1);
 </script></body></html>
